@@ -1,0 +1,494 @@
+@charset "utf-8";
+/* font-family: "Nanum Gothic", sans-serif; */
+/* reset.css */
+*{
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Nanum Gothic", sans-serif;
+}
+a{
+    text-decoration: none;
+    color: #000;
+}
+ul,ol,li{
+    list-style: none;
+}
+img{
+    vertical-align: top;
+    /* width: 100%; */
+    max-width: 100%;
+    border: 0;
+}
+.container{/*.sub_back의 기준*/
+    width: 100%;
+    position: relative;
+}
+/* header */
+#header{
+    width: 100%; 
+    height: 142px;
+    
+    border-bottom: 2px solid #b5121b;
+}
+/* .top */
+.top{
+    width: 940px;
+    height: 72px;
+    margin: 0 auto;
+    
+    position: relative;/*logo의 부모*/
+}
+#logo{
+    width: 66px;
+    height: 55px;
+    position: absolute;
+    left: 50%;
+    margin-left: -33px;
+    top: 17px;
+}
+.top .topleft{
+    width: 192px;
+    height: 72px;
+    float: left;
+}
+.top .topleft li{
+    float: left;
+}
+.top .topleft li a{/*공통속성*/
+    display: block;
+    width: 96px;
+    height: 72px;
+    background: url(../images/gnb_smenu01.png) no-repeat center center/auto;
+    text-indent: -9999px;/*텍스트 내보내기*/
+    overflow: hidden;/*넘치는 컨텐츠 숨김처리*/
+    
+}
+.top .topleft li:last-child a{
+    background-image: url(../images/gnb_smenu04.gif);
+    background-position: center 20px;
+}
+.top .topright{
+    width: 237px;
+    height: 22px;
+    float: right;
+    /* background-color: #ff0; */
+    margin-top: 20px;
+}
+.top .topright li{
+    float: left;
+}
+.top .topright li a{
+    display: block;
+    width: 61px;
+    height: 10px;
+    background: url(../images/util_login.gif) no-repeat left top/100%;
+    margin-right: 15px;
+}
+.top .topright li:nth-child(2) a{
+    width: 51px;
+    height: 10px;
+    background-image: url(../images/util_join.gif);
+}
+.top .topright li:nth-child(3) a{
+    width: 38px;
+    height: 10px;
+    background-image: url(../images/util_09.gif);
+}
+.top .topright li:nth-child(4) a{
+    width: 40px;
+    height: 12px;
+    background-image: url(../images/util_05.gif);
+    margin-right: 0;
+}
+/* .down */
+.down{
+    width: 100%;
+    height: auto;
+    position: relative;
+}
+.nav{
+    width: 940px;
+    height: 60px;
+    margin: 10px auto;
+    text-align: center;
+}
+.nav>ul>li{
+    float: left;
+    position: relative;
+}
+.nav>ul>li>a{
+    display: block;
+    width: 156px; height: 60px; font-size: 16px; color: #303030; line-height: 35px;
+}
+.nav>ul>li>a>span{
+    display: block;
+    font-size: 10px;
+    color: #fff;
+    line-height: 15px;
+}
+.nav:hover>ul>li>a>span{
+    color: #333;
+}
+.nav>ul>li:hover>a.on{
+    background: #ba000c;
+    color: #fff;
+}
+.nav>ul>li:hover>a.on>span{
+    color: #fff;
+}
+
+/* .on{
+    background: #ba000c;
+} */
+/* 
+가상클래스 : 구조상에 존재하지 않는 클래스, 필요할때만 불러다가 사용하는 임시클래스
+
+addClass(): 필요할때 클래스가 추가되는 클래스
+*/
+.nav .sub{
+    width: 156px;height: auto; padding: 10px 0;
+    line-height: 30px; position: absolute; z-index: 10; background-color: #333;
+    display: none;
+}
+.nav .sub a{
+    color: #fff;    
+}
+.nav .sub a:hover{
+    color: #fff;
+    border-bottom: 1px solid #b5121b;
+    /* background: #fff; */
+}
+.container .sub_back{
+    width: 100%;
+    position: absolute;
+    height: 300px;
+    background: #333;
+    z-index: 9;
+    display: none;
+}
+/* main_img */
+.slide{/*화면에 실제 보여지는 영역*/
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+    /* border: 5px solid #f00; */
+    position: relative;/*.img_wrap, rolling의 기준*/
+}
+.slide ul.img_wrap{/*이미지들의 실제영역*/
+    /* width: 5760px */
+    width: 300%;
+    position: absolute;
+    left: 0; top: 0;
+}
+.slide ul.img_wrap li{/*개별요소의 크기*/
+    float: left;
+    width: 33.333%;/*100%/3*/
+    height: 480px;
+}
+.slide ul.img_wrap li img{
+    max-width: 100%;
+    border: 0;
+}
+.slide .rolling ul{
+    position: absolute;
+    width: 100px;
+    height: 20px;
+    /* background: #ff0; */
+    left: 50%;
+    margin-left: -50px;    
+    bottom: 30px;
+    text-align: center;
+}
+.slide .rolling li{
+    float: left;
+    margin-right: 20px;
+}
+.slide .rolling li:last-child{
+    margin-right: 0;
+}
+.slide .rolling li a{
+    display: block;
+    width: 20px;
+    height: 20px;
+    text-indent: -9999px;
+    overflow: hidden;
+    background: #ccc;
+    /* height: 5px; */
+    border-radius: 50%;
+}
+#section{
+    width: 940px;
+    height: auto;
+    margin: 0 auto;
+    padding: 46px 0 100px;
+    /* background: #ccc; */
+}
+/* .cont1_franc, cont1_mall, cont1_store */
+.contents1{
+    height: 272px;
+   
+}
+/* .cont1_franc */
+.cont1_franc{
+    width: 225px;
+    height: 272px;
+    float: left;
+    position: relative;
+    background: #faf9f7;
+    overflow: hidden;
+}
+.cont1_franc>a>img{
+    position: absolute;
+    top: 50px;
+    left: 0;
+}
+.cont1_franc>a .tit1{
+    position: absolute;
+    left: 20px; top: 30px;
+}
+/* .cont1_mall */
+.cont1_mall{
+    width: 460px;
+    height: 272px;
+    float: left;
+    margin-left: 15px;
+    padding-top: 30px;
+    font-size: 12px;
+    text-align: center;
+}
+.cont1_mall>a{
+    display: block;
+    width: 460px;
+    height: auto;
+    margin-bottom: 20px;
+    text-align: left;
+}
+.cont1_mall>a .tit2{
+    display: block;
+    margin-bottom: 15px;
+}
+.cont1_mall>ul{
+    width: 450px;
+    height: auto;
+   
+}
+.cont1_mall>ul>li{
+    float: left;
+    width: 150px;
+    padding-top: 10px;
+    box-sizing: border-box;
+    /* background: #ff0; */
+    border-right: 1px solid #ccc;
+}
+.cont1_mall>ul>li:last-child{
+    border-right: none;
+}
+.cont1_mall>ul>li:first-child>a{
+    padding-top: 10px;
+}
+.cont1_mall>ul>li>a{
+    display: block;
+    width: 120px;
+    height: 102px;
+    margin-bottom: 10px;
+}
+.cont1_mall>ul>li>a>img{
+    width: 100%;
+    margin-left: 8px;
+}
+.cont1_mall>ul>li>a>p{
+    margin-top: 10px;   
+    margin-left: 15px;
+    line-height: 16px;
+}
+
+/* .cont1_store */
+.cont1_store{
+    width: 240px;
+    height: 272px;
+    float: left;
+    position: relative;
+    background: #faf9f7;
+}
+.cont1_store>a>img{
+    position: absolute; width: 240px; left: 0; top: 50px;
+}
+.cont1_store>a .tit3{
+    position: absolute;
+    left: 20px; top: 30px;
+}
+/* .contents2 */
+.contents2{
+    height: 152px;
+    margin-top: 40px;
+}
+.contents2>div{
+    width: 465px;
+    height: 152px;
+    float: left;
+    margin-right: 10px;
+}
+.contents2>div:nth-child(2){
+    margin-right: 0;
+}
+/* .contents3 */
+.contents3{
+    height: 106px;
+    margin-top: 30px;
+}
+.contents3>div{
+    width: 205px;
+    height: auto;
+    float: left;
+    margin-right: 40px;
+}
+.contents3>div:nth-child(4){
+    margin-right: 0;
+}
+.c3_event{
+    height: 93px;
+   
+}
+.c3_event .tit4{
+    width: 63px; height: 24px;
+    background: url(../images/event_tit.png) no-repeat;
+}
+
+.c3_event ul{
+    font-size: 12px;
+    margin-top: 9px;
+}
+.c3_event li span:first-child{
+    display: block; width: 150px;  float: left;
+    white-space: nowrap;/*줄바꿈을 차단 */
+     overflow: hidden; /*넘치는 텍스트를 숨김처리*/
+     text-overflow: ellipsis;/*말줄임표시*/ color: #6f6f6f;
+     margin-bottom: 6px;
+}
+.c3_event li span:last-child{
+    color: #6f6f6f; float: right; margin-bottom: 6px;
+}
+.c3_solution{
+    height: 106px;
+}
+.c3_solution .tit5{
+    width: 170px; height: 17px;
+    background: url(../images/b2b_tit.gif) no-repeat;
+}
+.c3_solution .c3_sol_sub{
+    margin-top: 10px;
+    font-size: 12px;
+}
+.c3_solution .c3_sol_sub>a{
+    color: #6f6f6f; line-height: 18px;
+}
+.c3_solution .c3_more{
+    margin-top: 10px;
+    font-size: 12px;
+}
+.c3_solution .c3_more>a{
+    color: #6f6f6f;
+    line-height: 15px;
+}
+.c3_news{
+    height: 88px; font-size: 12px;
+}
+.c3_news .tit6{
+    width: 60px; height: 17px;
+    float: left; background: url(../images/news_tit.gif);
+}
+
+.c3_news>a{
+    float: left; margin: 1px 0 1px 5px;
+}
+.c3_news ul{
+    margin-top: 28px;
+}
+.c3_news li span:first-child{
+    display: block; width: 150px; margin-bottom: 6px; float: left; white-space: nowrap; color: #6f6f6f;
+    overflow: hidden; text-overflow: ellipsis;
+}
+.c3_news li span:last-child{
+    color: #6f6f6f;float: right; margin-bottom: 6px;
+}
+.c3_icons{
+    width: 205px; height: 81px; float: right;
+    font-size: 12px; 
+}
+.c3_icons>div{
+    float: left;
+  
+}
+.c3_icons .c3_icon1{
+    width: 61px; height: 51px;  text-align: center;border-right: 1px solid #6f6f6f; 
+    margin-left: 60px;
+}
+.c3_icons a{
+    display: block;
+    color: #6f6f6f;
+    /* width: 100%; */
+}
+.c3_icons .c3_icon1 a>img{
+   /* margin-top: 15px; */
+    margin-bottom: 15px;
+    padding: 8px 0;  
+}
+.c3_icons .c3_icon2{
+    width: 66px; height: 57px; text-align: center;
+}
+.c3_icons .c3_icon2 a>img{
+    padding: 8px 0;;
+    margin-bottom: 12px;
+}
+/* .live */
+.live{
+    height: 84px; margin-top: 50px; border-top: 3px solid #b5121b; padding-top: 40px;
+}
+.live .tit7{
+    width: 150px; height: 22px; float: left; background: url(../images/sns_tit.gif) no-repeat;
+}
+.live span a{
+    width: 22px; height: 22px; display: inline-block;
+    background: url(../images/sns_facebook.gif) no-repeat;
+}
+.live span:last-child a{
+    background-image: url(../images/sns_instagram.gif);
+}
+/* #footer */
+#footer{
+    height: 148px; background: #ba000c;
+    padding: 33px 0 30px;
+    
+}
+/* color: #faeff0, de898e */
+.footIn{
+    width: 940px; height: 85px;
+    margin: 0 auto;
+    
+}
+.footIn .fmenu{
+   font-size: 0;
+}
+.fmenu li{
+    display: inline-block;
+    font-size: 11px; padding: 0 8px;
+    border-right: 1px solid #faeff0;
+}
+.fmenu li:first-child{
+    padding-left: 0;
+}
+.fmenu li:last-child{
+    padding-right: 0;
+    border-right: none;
+}
+.fmenu li a{
+    color: #faeff0
+}
+.footIn .text{
+    margin-top: 23px;
+    color: #de898e; font-size: 11px; line-height: 15px;
+}
+.footIn .text address{
+    font-style: normal;
+}
